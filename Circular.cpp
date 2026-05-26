@@ -7,7 +7,7 @@ using namespace std;
 class Queues
 {
 private:
-    static const int max = 3;
+    static const int max = 6;
     int FRONT, REAR;
     int queue_array[max];
 
@@ -18,7 +18,7 @@ public:
         REAR = -1;
     }
 
- void insert()
+    void insert()
     {
         int num;
         cout << "Enter a number: ";
@@ -40,8 +40,7 @@ public:
         }
         else
         {
-
-          // jika rear berada di posisi terakhir array, kembali ke awal array
+            // jika rear berada di posisi terakhir array, kembali ke awal array
             if (REAR == max - 1)
                 REAR = 0;
             else
@@ -50,7 +49,7 @@ public:
         queue_array[REAR] = num;
     }
 
-void remove()
+    void remove()
     {
         // cek apakah antrian kosong
         if (FRONT == -1)
@@ -59,7 +58,7 @@ void remove()
             return;
         }
 
-         cout << "\nThe element deleted from the queue is: " << queue_array[FRONT] << "\n";
+        cout << "\nThe element deleted from the queue is: " << queue_array[FRONT] << "\n";
 
         // cek jika antrian hanya memiliki satu elemen
         if (FRONT == REAR)
@@ -69,14 +68,15 @@ void remove()
         }
         else
         {
-        // jika elemen yang dihapus berada di posisi terakhir array, kembali ke awal array
+            // jika elemen yang dihapus berada di posisi terakhir array, kembali ke awal array
             if (FRONT == max - 1)
                 FRONT = 0;
             else
                 FRONT = FRONT + 1;
         }
     }
-void display()
+
+    void display()
     {
         int FRONT_Position = FRONT;
         int REAR_Position = REAR;
@@ -88,7 +88,7 @@ void display()
             return;
         }
 
-         cout << "\nElements in the queue are....\n";
+        cout << "\nElements in the queue are....\n";
 
         // jika FRONT <= REAR, iterasi dari FRONT hingga REAR
         if (FRONT_Position <= REAR_Position)
@@ -127,7 +127,7 @@ int main()
     Queues q;
     char ch;
 
-     while (true)
+    while (true)
     {
         try
         {
@@ -140,7 +140,7 @@ int main()
             cin >> ch;
             cout << endl;
 
-    switch (ch)
+            switch (ch)
             {
             case '1':
             {
@@ -163,8 +163,7 @@ int main()
             }
             default:
             {
-
-        cout << "Invalid option!!!" << endl;
+                cout << "Invalid option!!!" << endl;
                 break;
             }
             }
